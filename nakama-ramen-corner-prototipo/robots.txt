@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://lunanuevacreativa-eng.github.io/nakama-ramen-corner-prototipo/sitemap.xml
