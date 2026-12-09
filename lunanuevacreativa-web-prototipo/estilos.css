@@ -192,7 +192,8 @@ a{color:inherit}
 .pie-marca .titulo-cinzel{font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase}
 .pie-marca .suave{margin-top:8px;font-size:.95rem}
 .pie-contacto{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.pie-contacto a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.pie-contacto a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.pie-contacto a[href^="mailto:"]{overflow-wrap:anywhere}
 .pie-contacto a:hover{color:var(--dorado)}
 .derechos{margin:34px 0 0;padding:20px 24px 104px;border-top:1px solid rgba(232,192,144,.2);text-align:center;font-size:.88rem;color:rgba(245,225,191,.75)}
 @media (min-width:900px){.pie-grid{grid-template-columns:1.2fr 1fr;gap:80px}}
@@ -312,4 +313,17 @@ a{color:inherit}
   .tarjeta-3d:not(.abierta):not(.sin-hover):hover .cara-dorso{opacity:1}
   .tarjeta-3d:has(.cara-dorso :focus-visible) .cara-frente{opacity:0}
   .tarjeta-3d:has(.cara-dorso :focus-visible) .cara-dorso{opacity:1}
+}
+
+/* botón flotante de WhatsApp: se oculta (con JS) mientras se ven el quiz, las tarjetas o el formulario */
+.wa-flotante{transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.wa-flotante.oculto{opacity:0;transform:scale(.6);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wa-flotante{transition:none}.wa-flotante.oculto{transform:none}}
+@media (max-width:480px){
+  .wa-flotante{width:52px;height:52px;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .wa-flotante svg{width:28px;height:28px}
+}
+/* espacio al final para que el pie pueda pasar por encima del botón flotante */
+@media (max-width:899px){
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }

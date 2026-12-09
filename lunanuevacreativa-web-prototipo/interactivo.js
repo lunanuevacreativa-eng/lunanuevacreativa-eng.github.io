@@ -22,7 +22,8 @@
     });
     var frente=card.querySelector('.cara-frente .voltear');
     if(frente){ if(abierto && !punteroFino) frente.setAttribute('tabindex','-1'); else frente.removeAttribute('tabindex'); }
-    card.classList.toggle('sin-hover', !abierto && punteroFino);
+    if(abierto) card.classList.remove('sin-hover');
+    else if(punteroFino && card.matches(':hover')) card.classList.add('sin-hover');
     etiqueta(card, abierto);
   }
   Array.prototype.forEach.call(d.querySelectorAll('.tarjeta-3d'), function(card){
@@ -132,5 +133,25 @@
       }
     }
     h.classList.add('con-parallax');
+  }
+
+  /* ---------- botón flotante: se oculta mientras se ven el quiz, las tarjetas o el formulario ---------- */
+  var flot=d.querySelector('.wa-flotante');
+  if(flot && 'IntersectionObserver' in window){
+    var zonas=d.querySelectorAll('[data-zona-whatsapp]');
+    var visibles=new Set();
+    var io=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        /* «sustancialmente a la vista»: al menos el 25 % de la zona, o al menos el 25 % de la pantalla ocupado por la zona (si la zona es más alta que la pantalla) */
+        var alto=e.rootBounds ? e.rootBounds.height : window.innerHeight;
+        var parte=e.intersectionRect.height/Math.min(e.boundingClientRect.height, alto);
+        if(e.isIntersecting && parte>=0.25) visibles.add(e.target); else visibles.delete(e.target);
+      });
+      var ocultar=visibles.size>0;
+      flot.classList.toggle('oculto', ocultar);
+      if(ocultar){ flot.setAttribute('aria-hidden','true'); flot.setAttribute('tabindex','-1'); }
+      else { flot.removeAttribute('aria-hidden'); flot.removeAttribute('tabindex'); }
+    }, {threshold:[0,0.02,0.04,0.06,0.08,0.1,0.12,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.75,0.9,1]});
+    Array.prototype.forEach.call(zonas, function(z){ io.observe(z); });
   }
 })();
