@@ -327,3 +327,156 @@ a{color:inherit}
 @media (max-width:899px){
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
+
+/* =====================================================================
+   Ajustes 9/12 12:45 · pedidos de Carla
+   1) un solo cielo ciruela continuo  2) sin paneles  3) movimiento suave
+   4) sin beige  5) pie con íconos y Facebook  + botón Menú en una línea
+   ===================================================================== */
+:root{--suave-premium:cubic-bezier(.22,1,.36,1);--marfil-luz:#F7EFE6;--cielo:#230A26}
+
+/* --- 1) cielo único, fijo, detrás de todo --- */
+html{background-color:var(--cielo)}
+body{background:transparent;color:var(--marfil-luz)}
+.cielo{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--cielo) url(assets/cielo.svg) center/cover no-repeat}
+.seccion-noche,.seccion-ciruela,.seccion-marfil,.franja-cta,.cinta,.pie{background:transparent}
+.portada-pagina{border-bottom:0}
+
+/* cabecera translúcida, sin corte duro */
+.cabecera{background:rgba(35,10,38,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(232,192,144,.14)}
+
+/* --- 4) sin beige: textos claros, dorado solo de acento --- */
+.seccion-marfil{color:var(--marfil-luz)}
+.seccion-marfil .titulo,.seccion-marfil .titulo-cinzel,.seccion-marfil .titulo-grande{color:var(--marfil-luz)}
+.seccion-marfil .titulo em{color:var(--dorado)}
+.seccion-marfil .lead{color:rgba(247,239,230,.9)}
+.titulo-cinzel,.titulo,.titulo-grande{color:var(--marfil-luz)}
+.lead{color:rgba(247,239,230,.9)}
+.suave{color:rgba(247,239,230,.8)}
+.ojal-oscuro,.tarjetas-claras .num,.seccion-marfil .num{color:var(--dorado)}
+.enlace-oscuro{color:var(--dorado)}
+.enlace-oscuro:hover{color:var(--marfil-luz)}
+
+/* cinta: sin banda, solo palabras doradas entre líneas finas */
+.cinta{color:var(--dorado);border-top:1px solid rgba(232,192,144,.22);border-bottom:1px solid rgba(232,192,144,.22);padding:16px 0}
+.cinta i{opacity:.7}
+
+/* franja final: sin bloque dorado */
+.franja-cta{color:var(--marfil-luz);border-top:1px solid rgba(232,192,144,.22)}
+.franja-cta .ojal{color:var(--dorado)}
+.franja-cta .titulo{color:var(--marfil-luz)}
+.franja-cta .lead{color:rgba(247,239,230,.9)}
+.franja-cta .boton-ciruela{background:var(--dorado);color:var(--ciruela);border-color:var(--dorado)}
+
+/* botones: dorado o contorno dorado */
+.boton-ciruela{background:transparent;color:var(--dorado);border:1px solid rgba(232,192,144,.75)}
+.boton-ciruela:hover{background:rgba(232,192,144,.12);border-color:var(--dorado)}
+
+/* --- 2) sin paneles: superficies apenas translúcidas, línea dorada fina --- */
+.tarjeta,.cara{background:rgba(255,255,255,.025);border-color:rgba(232,192,144,.26)}
+.cara-dorso{background:rgba(232,192,144,.05);border-color:rgba(232,192,144,.5)}
+.tarjetas-claras .tarjeta{background:rgba(255,255,255,.025);border-color:rgba(232,192,144,.26)}
+.tarjetas-claras .tarjeta:hover{border-color:var(--dorado)}
+.tarjetas-claras .tarjeta p{color:rgba(247,239,230,.9)}
+.marco-web{border-color:rgba(232,192,144,.35);box-shadow:0 24px 60px rgba(10,2,12,.45)}
+
+/* formulario translúcido */
+.formulario{background:rgba(255,255,255,.03);color:var(--marfil-luz);border:1px solid rgba(232,192,144,.26)}
+.formulario .titulo-cinzel{color:var(--dorado)}
+.formulario input,.formulario select,.formulario textarea{color:var(--marfil-luz);background:rgba(20,5,22,.45);border-color:rgba(232,192,144,.4)}
+.formulario ::placeholder{color:rgba(247,239,230,.6)}
+.formulario select option{color:#230A26;background:#F7EFE6}
+.formulario .boton{background:var(--dorado);color:var(--ciruela)}
+.formulario .boton:hover{background:#F0CDA3}
+.formulario .suave{color:rgba(247,239,230,.78)}
+
+/* quiz translúcido */
+.quiz,.seccion-marfil .quiz{background:rgba(255,255,255,.03);border-color:rgba(232,192,144,.26);box-shadow:none}
+.seccion-marfil .quiz-progreso{background:rgba(232,192,144,.2)}
+.seccion-marfil .quiz-progreso i{background:var(--dorado)}
+.seccion-marfil .quiz-pregunta{color:var(--marfil-luz)}
+.seccion-marfil .quiz-cuenta{color:var(--dorado)}
+.seccion-marfil .opcion{border-color:rgba(232,192,144,.45);color:var(--marfil-luz);background:rgba(232,192,144,.05)}
+.seccion-marfil .opcion:hover{border-color:var(--dorado)}
+.seccion-marfil .opcion.elegida,.seccion-marfil .opcion[aria-pressed="true"]{background:var(--dorado);color:var(--ciruela);border-color:var(--dorado)}
+.seccion-marfil .quiz-resultado .titulo-cinzel{color:var(--marfil-luz)}
+.seccion-marfil .resumen div{border-bottom-color:rgba(232,192,144,.22)}
+.seccion-marfil .resumen dt{color:var(--dorado)}
+.seccion-marfil .resumen dd{color:var(--marfil-luz)}
+.seccion-marfil .mensaje-previo{background:rgba(232,192,144,.08);color:var(--marfil-luz)}
+.seccion-marfil .quiz .quiz-reiniciar,.seccion-marfil .quiz .quiz-volver{color:var(--dorado)}
+.seccion-marfil .quiz noscript .lead{color:var(--marfil-luz)}
+
+/* --- 3) movimiento de texto suave --- */
+.entra{animation:aparecer .85s var(--suave-premium) both}
+.e1{animation-delay:.05s}.e2{animation-delay:.16s}.e3{animation-delay:.27s}.e4{animation-delay:.38s}.e5{animation-delay:.49s}
+@keyframes aparecer{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  .reveal{animation:none}
+}
+/* revelado con JS: sin JS todo se ve; los paneles grandes no se mueven */
+.mov-texto{transition:opacity .8s var(--suave-premium),transform .8s var(--suave-premium);transition-delay:var(--retraso,0s)}
+.mov-texto.por-verse{opacity:0;transform:translateY(10px)}
+@media (prefers-reduced-motion:reduce){
+  .entra{animation:none!important}
+  .mov-texto{transition:none!important}
+  .mov-texto.por-verse{opacity:1;transform:none}
+}
+
+/* --- botón Menú en una sola línea a 360 px --- */
+@media (max-width:899px){
+  .cabecera-in{flex-wrap:wrap;padding:8px 16px;gap:6px 10px}
+  .marca{min-width:0;flex:0 1 auto}
+  .marca img{width:42px;height:42px}
+  .marca span{font-size:.74rem;letter-spacing:.04em}
+  .menu-boton{flex:none;padding:0 14px}
+  .js .menu.abierto{flex-basis:100%}
+}
+@media (max-width:899px){
+  .js .menu{order:3}
+  .js .menu-boton{margin-left:auto}
+}
+
+/* --- 5) pie --- */
+.pie{border-top:1px solid rgba(232,192,144,.18);padding:0}
+.pie-in{display:grid;gap:40px;padding-top:64px;padding-bottom:48px}
+.pie-marca{text-align:center}
+.pie-marca img{width:72px;height:72px;border-radius:18px;border:1px solid rgba(232,192,144,.5);margin:0 auto 16px}
+.pie-marca .titulo-cinzel{font-size:1.15rem;letter-spacing:.1em}
+.pie-marca .suave{max-width:34ch;margin:10px auto 0}
+.pie-redes{text-align:center}
+.pie-redes .ojal{margin-bottom:18px}
+.pie-contacto{list-style:none;margin:0;padding:0;display:grid;gap:6px 28px;justify-items:center}
+.pie-contacto li{width:100%;max-width:360px}
+.pie-contacto a{display:flex;align-items:center;gap:14px;min-height:52px;padding:6px 10px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--marfil-luz);text-align:left;transition:color .3s var(--suave-premium),background-color .3s var(--suave-premium)}
+.pie-contacto a .ico{flex:none;width:22px;height:22px;color:var(--dorado);transition:transform .4s var(--suave-premium)}
+.pie-contacto a span{overflow-wrap:anywhere}
+.pie-contacto a:hover{color:var(--dorado);background:rgba(232,192,144,.07)}
+.pie-contacto a:hover .ico{transform:translateY(-2px)}
+.pie-contacto a:focus-visible{outline:2px solid var(--dorado);outline-offset:2px}
+.derechos{margin:0;padding:22px 24px 28px;border-top:1px solid rgba(232,192,144,.14)}
+@media (min-width:600px){
+  .pie-contacto{grid-template-columns:1fr 1fr;justify-items:stretch}
+  .pie-contacto li{max-width:none}
+}
+@media (min-width:900px){
+  .pie-in{grid-template-columns:.9fr 1.3fr;gap:96px;align-items:center;padding-top:88px;padding-bottom:64px}
+  .pie-marca{text-align:left}
+  .pie-marca img{margin:0 0 18px}
+  .pie-marca .suave{margin-left:0}
+  .pie-redes{text-align:left}
+  .derechos{padding:26px 24px 30px}
+}
+@media (prefers-reduced-motion:reduce){.pie-contacto a,.pie-contacto a .ico{transition:none}}
+
+/* pie en escritorio: contactos en fila, sin cortes de palabra */
+@media (min-width:900px){
+  .pie-in{grid-template-columns:1fr;gap:44px;justify-items:center;text-align:center}
+  .pie-marca{text-align:center}
+  .pie-marca img{margin:0 auto 18px}
+  .pie-marca .suave{margin-left:auto}
+  .pie-redes{text-align:center;width:100%}
+  .pie-contacto{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px}
+  .pie-contacto li{width:auto}
+  .pie-contacto a{white-space:nowrap;padding:6px 14px}
+}

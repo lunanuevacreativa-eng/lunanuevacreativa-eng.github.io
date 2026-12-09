@@ -154,4 +154,21 @@
     }, {threshold:[0,0.02,0.04,0.06,0.08,0.1,0.12,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.75,0.9,1]});
     Array.prototype.forEach.call(zonas, function(z){ io.observe(z); });
   }
+
+  /* ---------- texto que aparece suave al entrar en pantalla (sin JS todo se ve) ---------- */
+  if(!quieto && 'IntersectionObserver' in window){
+    var textos=d.querySelectorAll('.encabezado, .mirada-inicio, .texto-ancho, .servicio, .hero-texto, .portada-in > div:first-child');
+    var ioT=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.remove('por-verse'); ioT.unobserve(e.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.05});
+    Array.prototype.forEach.call(textos, function(el){
+      if(el.closest('.hero') || el.classList.contains('entra')) return;
+      var r=el.getBoundingClientRect();
+      if(r.top < window.innerHeight*0.92) return; /* ya visible: no se oculta */
+      el.classList.add('mov-texto','por-verse');
+      ioT.observe(el);
+    });
+  }
 })();
