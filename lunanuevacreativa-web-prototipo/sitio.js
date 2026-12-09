@@ -12,7 +12,8 @@
     f.addEventListener('submit',function(e){
       e.preventDefault();
       var n=f.nombre.value.trim(), s=f.servicio.value, i=f.text.value.trim();
-      var t='Hola Carla, vi tu web'+(n?' y soy '+n:'')+'.'+(s?' Quiero consultarte por: '+s+'.':'')+(i&&i.indexOf('quiero consultarte por tus servicios')<0?' '+i:(s?'':' Quiero consultarte por tus servicios.'));
+      var base='quiero consultarles por sus servicios';
+      var t='Hola, vi la web de Luna Nueva Creativa'+(n?' y soy '+n:'')+'.'+(s?' Quiero consultarles por: '+s+'.':'')+(i&&i.indexOf(base)<0?' '+i:(s?'':' Quiero consultarles por sus servicios.'));
       window.open('https://wa.me/5493517914245?text='+encodeURIComponent(t),'_blank','noopener');
     });
   }

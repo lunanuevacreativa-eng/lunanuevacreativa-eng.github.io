@@ -217,3 +217,99 @@ a{color:inherit}
   .entra,.reveal,.chispa{animation:none!important}
   .tarjeta,.boton,.wa-flotante{transition:none}
 }
+
+/* ---------- tarjetas que se dan vuelta ---------- */
+.tarjeta-3d{position:relative;perspective:1200px;list-style:none}
+.tarjetas .tarjeta-3d{display:block}
+.tarjeta-int{position:relative;display:grid;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.cara{grid-area:1/1;background:#2E0F32;border:1px solid rgba(232,192,144,.32);border-radius:18px;padding:28px 24px 26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column}
+.cara p{margin:10px 0 0;color:rgba(245,225,191,.88);font-size:1rem}
+.cara-dorso{transform:rotateY(180deg);background:linear-gradient(160deg,#3A1540,#2A0C2E);border-color:rgba(232,192,144,.6)}
+.cara-dorso .titulo-cinzel{font-size:1.08rem}
+.incluye{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:8px}
+.incluye li{position:relative;padding-left:20px;color:var(--marfil);font-size:.98rem}
+.incluye li::before{content:"✦";position:absolute;left:0;top:0;color:var(--dorado);font-size:.8rem}
+.cara-dorso .enlace{align-self:flex-start;margin-top:auto}
+.voltear{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;background:none;border:0;border-bottom:1px solid var(--dorado);color:var(--dorado);font:700 .95rem var(--texto);cursor:pointer}
+.cara-frente .voltear{margin-top:20px}
+.voltear:hover{color:var(--marfil)}
+.tarjeta-3d.abierta .tarjeta-int{transform:rotateY(180deg)}
+@media (hover:hover) and (pointer:fine){
+  .tarjeta-3d:not(.abierta):not(.sin-hover):hover .tarjeta-int{transform:rotateY(180deg)}
+}
+.cara-dorso .ojal{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){
+  .tarjeta-int{transition:none;transform:none!important;transform-style:flat}
+  .cara{backface-visibility:visible;-webkit-backface-visibility:visible}
+  .cara-dorso{transform:none;opacity:0;transition:none;pointer-events:none}
+  .cara-frente{transition:none}
+  .tarjeta-3d.abierta .cara-dorso{opacity:1;pointer-events:auto}
+  .tarjeta-3d.abierta .cara-frente{opacity:0;pointer-events:none}
+}
+
+/* ---------- mini quiz ---------- */
+.quiz{background:#2A0C2E;border:1px solid rgba(232,192,144,.35);border-radius:24px;padding:28px 22px 30px;max-width:860px}
+.seccion-marfil .quiz{background:#FFF9EE;border-color:rgba(49,15,52,.2);box-shadow:0 18px 40px rgba(49,15,52,.12)}
+.quiz-progreso{height:4px;border-radius:4px;background:rgba(232,192,144,.2);overflow:hidden;margin-bottom:26px}
+.seccion-marfil .quiz-progreso{background:rgba(49,15,52,.12)}
+.quiz-progreso i{display:block;height:100%;background:var(--dorado);border-radius:4px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.seccion-marfil .quiz-progreso i{background:var(--ciruela)}
+.quiz-paso{border:0;margin:0;padding:0;min-width:0}
+.quiz-paso[hidden],.quiz-resultado[hidden]{display:none}
+.quiz-pregunta{display:block;font-family:var(--titulo);font-weight:600;font-size:1.25rem;letter-spacing:.04em;line-height:1.35;color:var(--marfil);margin:0 0 20px;padding:0}
+.seccion-marfil .quiz-pregunta{color:var(--ciruela)}
+.quiz-cuenta{display:block;font-family:var(--texto);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dorado);margin-bottom:8px}
+.seccion-marfil .quiz-cuenta{color:var(--halo)}
+.opciones{display:grid;gap:12px}
+@media (min-width:640px){.opciones{grid-template-columns:1fr 1fr}}
+.opcion{display:flex;align-items:center;text-align:left;min-height:58px;padding:14px 20px;border-radius:16px;border:1px solid rgba(232,192,144,.45);background:rgba(232,192,144,.05);color:var(--marfil);font:600 1rem/1.35 var(--texto);cursor:pointer;transition:transform .2s cubic-bezier(.2,.7,.2,1),background-color .2s,border-color .2s}
+.opcion:hover{transform:translateY(-2px);border-color:var(--dorado);background:rgba(232,192,144,.12)}
+.opcion.elegida,.opcion[aria-pressed="true"]{background:var(--dorado);border-color:var(--dorado);color:var(--ciruela)}
+.seccion-marfil .opcion{border-color:rgba(49,15,52,.35);color:var(--ciruela);background:#fff}
+.seccion-marfil .opcion:hover{border-color:var(--ciruela)}
+.seccion-marfil .opcion.elegida,.seccion-marfil .opcion[aria-pressed="true"]{background:var(--ciruela);color:var(--marfil);border-color:var(--ciruela)}
+.quiz-volver{margin-top:20px;background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;font-family:var(--texto)}
+.quiz-resultado .titulo-cinzel{font-size:1.35rem}
+.seccion-marfil .quiz-resultado .titulo-cinzel{color:var(--ciruela)}
+.resumen{margin:18px 0 0;display:grid;gap:10px}
+.resumen div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(232,192,144,.22)}
+.seccion-marfil .resumen div{border-bottom-color:rgba(49,15,52,.15)}
+.resumen dt{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dorado);padding-top:4px}
+.seccion-marfil .resumen dt{color:var(--halo)}
+.resumen dd{margin:0;font-weight:600}
+.seccion-marfil .resumen dd{color:var(--ciruela)}
+.mensaje-previo{margin:20px 0 0;padding:16px 18px;border-left:3px solid var(--dorado);border-radius:0 12px 12px 0;background:rgba(232,192,144,.08);font-style:italic;line-height:1.55}
+.seccion-marfil .mensaje-previo{background:rgba(49,15,52,.05);color:var(--ciruela)}
+.quiz-resultado:focus{outline:none}
+.quiz-reiniciar{background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;font-family:var(--texto)}
+.solo-lectores{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.seccion-marfil .quiz noscript .lead{color:var(--ciruela)}
+@media (min-width:900px){.quiz{padding:40px 44px 42px}}
+
+/* ---------- luna que sigue el puntero ---------- */
+.hero-sello .aro,.hero-sello .chispa,.hero-sello .sello-img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.con-parallax .hero-sello .sello-img{transform:translate3d(calc(var(--px,0) * 6px),calc(var(--py,0) * 6px),0)}
+.con-parallax .hero-sello .aro{transform:translate3d(calc(var(--px,0) * -10px),calc(var(--py,0) * -10px),0)}
+.con-parallax .hero-sello .chispa{translate:calc(var(--px,0) * 22px) calc(var(--py,0) * 22px)}
+.con-parallax .hero-sello .c2,.con-parallax .hero-sello .c4{translate:calc(var(--px,0) * -26px) calc(var(--py,0) * 18px)}
+@media (prefers-reduced-motion:reduce){
+  .con-parallax .hero-sello .sello-img,.con-parallax .hero-sello .aro{transform:none}
+  .con-parallax .hero-sello .chispa{translate:none}
+  .quiz-progreso i,.opcion{transition:none}
+}
+
+.dorso-acciones{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px}
+.dorso-acciones .enlace{margin-top:0}
+.voltear-dorso{margin-top:0}
+.seccion-marfil .quiz .quiz-reiniciar{color:var(--ciruela)}
+.seccion-marfil .quiz .quiz-volver{color:var(--ciruela)}
+.dorso-acciones{flex-direction:column;align-items:flex-start;gap:6px}
+@media (hover:hover) and (pointer:fine){
+  .tarjeta-3d:has(.cara-dorso :focus-visible) .tarjeta-int{transform:rotateY(180deg)}
+}
+@media (prefers-reduced-motion:reduce) and (hover:hover) and (pointer:fine){
+  .tarjeta-3d:not(.abierta):not(.sin-hover):hover .cara-frente{opacity:0}
+  .tarjeta-3d:not(.abierta):not(.sin-hover):hover .cara-dorso{opacity:1}
+  .tarjeta-3d:has(.cara-dorso :focus-visible) .cara-frente{opacity:0}
+  .tarjeta-3d:has(.cara-dorso :focus-visible) .cara-dorso{opacity:1}
+}
