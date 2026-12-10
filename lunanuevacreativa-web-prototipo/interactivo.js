@@ -47,7 +47,7 @@
     },{passive:true});
   }
   /* destellos de colores al tocar un botón: la creatividad también se juega */
-  var COL=['#C9A45C','#E8639F','#601870','#EFE3C8'];
+  var COL=['#d4c6bc','#8d748c','#6b526c','#e9e5df'];
   d.addEventListener('click',function(e){
     var el=e.target.closest && e.target.closest('.boton,.opcion,.sticker'); if(!el) return;
     for(var i=0;i<7;i++){

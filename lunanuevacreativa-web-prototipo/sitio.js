@@ -76,4 +76,111 @@
     }
   });
   /* el botón flotante de WhatsApp queda siempre fijo y visible */
+
+  /* música de fondo: apagada de entrada; el audio recién se baja cuando alguien la prende.
+     Volumen 0,25, entrada suave de 2 s, salida corta al pausar. La elección se recuerda (localStorage)
+     y la posición pasa de una página a otra (sessionStorage). Si el navegador bloquea el audio, arranca en el primer toque. */
+  var mb=d.querySelector('.musica-boton');
+  if(mb){
+    var scr=d.currentScript;
+    var URL_MP3=(scr&&scr.src)?new URL('assets/musica-house-luna.mp3',scr.src).href:'assets/musica-house-luna.mp3';
+    var VOL=0.25, ENTRADA=2, SALIDA=0.35, K_ON='lnc-musica', K_POS='lnc-musica-pos';
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var ctx=null, gain=null, buf=null, fuente=null, t0=0, desde=0, quiere=false, bajando=false, audioEl=null, rampa=null, guardaTimer=null;
+    function lget(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+    function lset(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+    function sget(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+    function sset(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+    function marcar(on){
+      mb.setAttribute('aria-pressed',on?'true':'false');
+      mb.setAttribute('aria-label',on?'Pausar música':'Activar música');
+      mb.title=on?'Pausar música':'Activar música';
+    }
+    function posicion(){
+      if(audioEl) return audioEl.currentTime||desde;
+      if(fuente&&buf) return (desde+(ctx.currentTime-t0))%buf.duration;
+      return desde;
+    }
+    function guardar(sonando){ sset(K_POS,JSON.stringify({p:posicion(),t:Date.now(),a:sonando?1:0})); }
+    function leerPos(){
+      try{
+        var o=JSON.parse(sget(K_POS)||'null'); if(!o) return 0;
+        return Math.max(0,o.p+(o.a?(Date.now()-o.t)/1000:0));
+      }catch(e){ return 0; }
+    }
+    function primerToque(){
+      var ev=['pointerdown','keydown','touchend','click'];
+      function ya(){
+        ev.forEach(function(e){ d.removeEventListener(e,ya,true); });
+        if(quiere){ if(ctx&&ctx.state==='suspended') ctx.resume(); if(audioEl) audioEl.play().catch(function(){}); }
+      }
+      ev.forEach(function(e){ d.addEventListener(e,ya,true); });
+    }
+    function entrar(){
+      if(ctx){
+        var ahora=ctx.currentTime;
+        gain.gain.cancelScheduledValues(ahora); gain.gain.setValueAtTime(0,ahora);
+        gain.gain.linearRampToValueAtTime(VOL,ahora+ENTRADA);
+      }
+    }
+    function arrancarWeb(){
+      if(!quiere||fuente||!buf) return;
+      fuente=ctx.createBufferSource(); fuente.buffer=buf; fuente.loop=true; fuente.connect(gain);
+      desde=desde%buf.duration; t0=ctx.currentTime; fuente.start(0,desde);
+      entrar();
+      if(ctx.state==='suspended'){ ctx.resume().catch(function(){}); primerToque(); }
+    }
+    function arrancarEl(){
+      if(!audioEl){
+        audioEl=new Audio(); audioEl.preload='none'; audioEl.loop=true; audioEl.volume=0; audioEl.src=URL_MP3;
+        audioEl.addEventListener('loadedmetadata',function(){ try{ audioEl.currentTime=desde%(audioEl.duration||1); }catch(e){} },{once:true});
+      }
+      var p=audioEl.play(); if(p&&p.catch) p.catch(function(){ primerToque(); });
+      clearInterval(rampa); var v=0, t=Date.now();
+      rampa=setInterval(function(){ v=Math.min(VOL,VOL*(Date.now()-t)/(ENTRADA*1000)); audioEl.volume=v; if(v>=VOL) clearInterval(rampa); },80);
+    }
+    function prender(){
+      quiere=true; marcar(true);
+      if(AC){
+        if(!ctx){ ctx=new AC(); gain=ctx.createGain(); gain.gain.value=0; gain.connect(ctx.destination); }
+        if(ctx.state==='suspended') ctx.resume().catch(function(){});
+        if(buf){ arrancarWeb(); }
+        else if(!bajando){
+          bajando=true;
+          fetch(URL_MP3).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); })
+            .then(function(ab){ return new Promise(function(ok,mal){ var p=ctx.decodeAudioData(ab,ok,mal); if(p&&p.then) p.then(ok,mal); }); })
+            .then(function(b){ buf=b; bajando=false; arrancarWeb(); })
+            .catch(function(){ bajando=false; quiere=false; marcar(false); });
+        }
+      } else { arrancarEl(); }
+      clearInterval(guardaTimer); guardaTimer=setInterval(function(){ guardar(true); },1500);
+    }
+    function apagar(){
+      quiere=false; marcar(false); clearInterval(guardaTimer);
+      if(ctx&&fuente){
+        desde=posicion(); guardar(false);
+        var f=fuente, ahora=ctx.currentTime; fuente=null;
+        gain.gain.cancelScheduledValues(ahora); gain.gain.setValueAtTime(gain.gain.value,ahora);
+        gain.gain.linearRampToValueAtTime(0,ahora+SALIDA);
+        setTimeout(function(){ try{ f.stop(); }catch(e){} },SALIDA*1000+60);
+      } else if(audioEl){
+        desde=audioEl.currentTime; guardar(false); clearInterval(rampa);
+        var v=audioEl.volume, n=0, ot=setInterval(function(){ n++; audioEl.volume=Math.max(0,v*(1-n/5)); if(n>=5){ clearInterval(ot); audioEl.pause(); } },SALIDA*200);
+      }
+    }
+    mb.classList.add('lista');
+    mb.addEventListener('click',function(){
+      if(quiere){ apagar(); lset(K_ON,'0'); } else { desde=desde||leerPos(); prender(); lset(K_ON,'1'); }
+    });
+    /* al cambiar de página se guarda dónde iba; al volver a la pestaña se retoma */
+    function alSalir(){ if(quiere) guardar(true); }
+    window.addEventListener('pagehide',alSalir);
+    d.addEventListener('visibilitychange',function(){
+      if(!ctx||!quiere) return;
+      if(d.hidden){ guardar(true); ctx.suspend().catch(function(){}); }
+      else { ctx.resume().catch(function(){}); }
+    });
+    /* si en la página anterior la música estaba prendida, sigue acá desde donde iba */
+    if(lget(K_ON)==='1'){ desde=leerPos(); prender(); }
+  }
 })();
