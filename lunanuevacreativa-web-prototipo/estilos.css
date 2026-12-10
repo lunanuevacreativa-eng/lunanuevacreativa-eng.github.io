@@ -467,7 +467,3 @@ body{background:var(--fondo-lavanda)}
 .cab-pagina{background:radial-gradient(480px 300px at 92% 0,rgba(242,179,61,.2),transparent 70%),var(--fondo-lavanda)}
 .cab{background:rgba(244,239,248,.94)}
 
-/* v8 · botón flotante de WhatsApp: en celular y tablet se esconde mientras taparía texto, una imagen o un control */
-@media (max-width:1024px){
- .wa-flotante.tapado{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.8)}
-}
