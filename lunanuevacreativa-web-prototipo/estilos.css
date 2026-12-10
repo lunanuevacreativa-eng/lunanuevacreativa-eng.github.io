@@ -1,7 +1,9 @@
-@font-face{font-family:"Cinzel";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/cinzel-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212,U+FEFF}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/newsreader-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/newsreader-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/dmsans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/dmsans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{--violeta:#601870;--violeta-2:#7A2A8C;--tinta:#2A0C33;--texto:#3E2B46;--suave:#6B5A73;--crema:#FFF8EC;--lila:#F4E9FA;--lila-2:#E7D3F2;--oro:#C9A45C;--oro-claro:#EFE3C8;--oro-hondo:#8A6A2E;--rosa:#E8639F;--verde-wa:#25D366;
---ease:cubic-bezier(.2,.7,.2,1);--titulo:"Cinzel","Trajan Pro",Georgia,serif;--cuerpo:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ancho:1160px;--pad:clamp(20px,5vw,40px)}
+--ease:cubic-bezier(.2,.7,.2,1);--titulo:"Newsreader","Iowan Old Style",Georgia,"Times New Roman",serif;--cuerpo:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--ancho:1160px;--pad:clamp(20px,5vw,40px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;background:var(--crema);color:var(--texto);font-family:var(--cuerpo);font-size:17px;line-height:1.6;overflow-x:clip}
@@ -450,3 +452,109 @@ ul,ol{padding:0;list-style:none}
 }
 
 .cab-pagina{overflow:hidden}
+
+/* =====================================================================
+   v7 · Newsreader en títulos + tema crema claro (referencia de Carla)
+   ===================================================================== */
+:root{
+  --crema:#FFF9F1;--lavado:#F6EAF2;--tinta:#2B0F33;--violeta-tit:#6B3A7D;--sub-oro:#E2C68F;
+  --texto:#5A4A5E;--suave:#5A4A5E;--violeta:#6B3A7D;--violeta-2:#6B3A7D;
+  --oro:#C9A45C;--oro-texto:#B08A3E;--oro-claro:#F3E8D2;--oro-hondo:#B08A3E;
+  --borde-tarjeta:#EADFEA;--borde-sec:#D9C9DC;--pie:#2B0F33;--pie-texto:#F7EFE6;
+  --sombra-suave:0 14px 36px rgba(43,15,51,.08),0 2px 6px rgba(43,15,51,.04);
+}
+body{background:var(--crema);color:var(--texto)}
+
+/* --- tipografía: Newsreader 600, caja mixta, interlineado justo --- */
+h1,h2,h3,.h1,.titulo,.sub-tit,.quiz-pregunta,.rp-txt h3{font-family:var(--titulo);font-weight:600;text-transform:none;letter-spacing:-.005em;color:var(--tinta);font-variation-settings:"opsz" 36}
+.h1,.titulo,.h1-medio{font-variation-settings:"opsz" 72;line-height:1.05;letter-spacing:-.01em}
+.titulo-claro{color:var(--tinta)}
+.marca-nombre,.pie-logo span{font-family:var(--titulo);font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:var(--tinta)}
+.cinta-pista{font-family:var(--titulo);font-weight:500;letter-spacing:.02em;text-transform:none}
+
+/* palabra destacada del hero: violeta con subrayado dorado fino */
+.marca-oro{background:none;color:var(--violeta-tit);padding:0;text-decoration:underline;text-decoration-color:var(--sub-oro);text-decoration-thickness:3px;text-underline-offset:.12em;text-decoration-skip-ink:none}
+
+/* --- fondos --- */
+.hero{background:radial-gradient(60% 70% at 100% 30%,var(--lavado) 0%,rgba(246,234,242,.55) 38%,rgba(246,234,242,0) 72%),var(--crema)}
+.cab-pagina{background:radial-gradient(55% 80% at 100% 0,var(--lavado) 0%,rgba(246,234,242,.5) 40%,rgba(246,234,242,0) 75%),var(--crema)}
+.cab{background:rgba(255,249,241,.9);border-bottom:1px solid var(--borde-tarjeta)}
+.seccion-lila{background:transparent;border-block:0}
+.reel-premium{background:rgba(255,255,255,.6);border:1px solid var(--borde-tarjeta);box-shadow:var(--sombra-suave)}
+
+/* cinta: sin banda violeta, palabras en violeta entre líneas doradas finas */
+.cinta-wrap{margin-top:0;padding:0}
+.cinta{background:transparent;color:var(--violeta-tit);border-block:1px solid rgba(201,164,92,.45);transform:none;padding:16px 0}
+.cinta-pista i{color:var(--oro)}
+
+/* --- botones --- */
+.boton{background:var(--tinta);color:#fff;border:1px solid var(--tinta);box-shadow:none}
+.boton:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(43,15,51,.18);background:#3D1847}
+.boton:active{transform:translateY(0);box-shadow:none}
+.boton-oro{background:var(--tinta);color:#fff}
+.boton-borde{background:#fff;color:var(--tinta);border:1px solid var(--borde-sec)}
+.boton-borde:hover{background:#fff;border-color:#C9B3CE}
+.menu .menu-wa{background:var(--tinta);color:#fff;border:1px solid var(--tinta);box-shadow:none}
+.menu .menu-wa:hover{background:#3D1847;transform:translateY(-1px);box-shadow:0 8px 18px rgba(43,15,51,.18)}
+.menu a:hover{background:var(--lavado)}
+.menu a[aria-current=page]{background:var(--lavado);color:var(--violeta-tit)}
+.menu-boton{border:1px solid var(--borde-sec);color:var(--tinta)}
+.enlace{color:var(--violeta-tit);text-decoration-color:var(--sub-oro)}
+.enlace:hover{text-decoration-color:var(--violeta-tit)}
+.sticker{background:#fff;color:var(--tinta);border:1px solid var(--borde-tarjeta);box-shadow:var(--sombra-suave)}
+.sticker span{color:var(--violeta-tit)}
+
+/* --- tarjetas blancas con borde fino y sombra ciruela suave --- */
+.trabajo,.real,.demo,.camino,.valores article,.proceso li,.cta-caja,.datos,.formulario,.reel-destacado,.quiz-caja{
+  background:#fff;border:1px solid var(--borde-tarjeta);box-shadow:var(--sombra-suave)}
+.nav-frame{border:1px solid var(--borde-tarjeta);box-shadow:none}
+.nav-barra{background:#FBF6F8;border-bottom:1px solid var(--borde-tarjeta)}
+.chips li{border:1px solid var(--borde-tarjeta)}
+.t-fact .chips li,.rd-txt .chips li{background:#FBF6F8}
+.camino-ej{background:#FBF6F8}
+.datos{background:#fff}
+.valores article:nth-child(2),.valores article:nth-child(3),.reel:nth-child(2) .reel-marco,.reel:nth-child(3) .reel-marco{box-shadow:var(--sombra-suave)}
+.reel-marco{border:1px solid var(--borde-tarjeta)}
+.proceso b{background:var(--tinta)}
+.pasos-lote li::before{background:var(--tinta)}
+.pasos-lote li{background:#FBF6F8;border:1px solid var(--borde-tarjeta)}
+.etiqueta,.camino-num,.camino-ej a{color:var(--violeta-tit)}
+.formulario input,.formulario select,.formulario textarea{background:var(--crema);border:1px solid var(--borde-sec)}
+.datos-lista .ico{background:var(--lavado);color:var(--violeta-tit)}
+
+/* --- quiz: tarjeta blanca --- */
+.quiz-caja{color:var(--texto)}
+.quiz-caja .titulo-claro,.quiz-pregunta,.quiz-resultado h3{color:var(--tinta)}
+.quiz-caja .ojal-claro,.quiz-cuenta,.resumen dt{color:var(--violeta-tit)}
+.quiz-progreso{background:#EFE4EE}
+.quiz-progreso i{background:var(--oro)}
+.opcion{color:var(--tinta);border:1px solid var(--borde-sec);background:#fff}
+.opcion:hover{background:var(--lavado);border-color:#C9B3CE}
+.opcion.elegida,.opcion[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.quiz-volver,.quiz-reiniciar{color:var(--violeta-tit)}
+.quiz :focus-visible{outline-color:var(--violeta-tit)}
+.mensaje-previo{background:#FBF6F8;border-left:3px solid var(--sub-oro)}
+.g-luna-q,.g-est5-q{stroke:var(--oro)}
+
+/* --- garabatos y destellos: dorado suave --- */
+.g-esp-h,.g-rizo-p,.g-esp-p,.g-esp-rd,.g-esp-c{stroke:var(--oro);opacity:.55}
+.g-chispa-2{fill:var(--oro)}
+.g-chispa-cta{fill:var(--oro)}
+.g-rizo-cta{stroke:var(--oro)}
+.g-sub{stroke:var(--violeta-tit)}
+
+/* --- pie: banda ciruela oscura --- */
+.pie{background:var(--pie);color:var(--pie-texto);border-top:0}
+.pie .pie-logo span,.pie-tit{color:var(--pie-texto)}
+.pie-tit{color:#E2C68F}
+.pie a{color:var(--pie-texto)}
+.pie-lista a:hover span,.pie-lista a:hover{color:#E2C68F}
+.pie-canales .ico{background:transparent;color:var(--oro);padding:5px}
+.pie .derechos{color:rgba(247,239,230,.78);border-top:1px solid rgba(226,198,143,.25)}
+.pie .g{stroke:var(--oro)}
+.pie .g-fill{fill:var(--oro)}
+.pie :focus-visible,.quiz-caja :focus-visible{outline-color:#E2C68F}
+/* contactos: si no entran, cortar solo en puntos naturales (@ o antes de .com) */
+.datos-lista a,.pie-lista a{overflow-wrap:normal;word-break:normal}
+.js .menu{border:1px solid var(--borde-tarjeta);box-shadow:0 18px 40px rgba(43,15,51,.14)}
+.bajada-clara{color:var(--texto)}
