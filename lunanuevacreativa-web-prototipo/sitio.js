@@ -40,18 +40,6 @@
     },{rootMargin:'0px 0px -10% 0px',threshold:0.08});
     pendientes.forEach(function(el){ io.observe(el); });
   }
-  /* garabatos con parallax suave al hacer scroll */
-  if(!quieto){
-    var gs=[].slice.call(d.querySelectorAll('.hero .g, .escena-marca .g, .cab-pagina .g'));
-    if(gs.length){
-      var tick=false;
-      function mover(){
-        tick=false; var y=window.scrollY||0;
-        gs.forEach(function(g,i){ g.style.translate='0 '+((i%2?1:-1)*Math.min(y*0.12,60)).toFixed(1)+'px'; });
-      }
-      window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(mover); } },{passive:true});
-    }
-  }
   /* reels: se reproducen solos (sin sonido) cuando se ven, y se pausan al salir */
   var vids=[].slice.call(d.querySelectorAll('video[data-autoplay]'));
   vids.forEach(function(v){
@@ -65,11 +53,19 @@
         if(v.paused){ v.play().catch(function(){}); }
       });
     }
+    var pausa=marco && marco.querySelector('.film-pausa'), pausadoAMano=false;
+    if(pausa && !quieto){
+      pausa.hidden=false;
+      pausa.addEventListener('click',function(){
+        pausadoAMano=!v.paused; if(pausadoAMano){ v.pause(); } else { v.play().catch(function(){}); }
+        pausa.textContent=pausadoAMano?'Reproducir':'Pausar'; pausa.setAttribute('aria-pressed',pausadoAMano?'true':'false');
+      });
+    }
     if(quieto){ v.controls=true; return; }
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(es){
         es.forEach(function(e){
-          if(e.isIntersecting && e.intersectionRatio>=0.35){ v.play().catch(function(){}); }
+          if(e.isIntersecting && e.intersectionRatio>=0.35){ if(!pausadoAMano) v.play().catch(function(){}); }
           else { v.pause(); }
         });
       },{threshold:[0,0.35,0.6]}).observe(v);
